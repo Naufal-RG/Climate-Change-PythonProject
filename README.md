@@ -15,3 +15,4 @@ First, you may open VSC (Visual Studio Code) ver. 3.11 (84-bit) for windows and 
 Then, make sure you already downloaded python on your computer as well. After that, go to the discord developer portal on the web and create a new application for a discord server.
 Afterwards, give it a name and optionally a description. Next, go to the bot tab and create a token. \| WARNING |/ DO NOT GIVE OR SHOW PEOPLE THE TOKEN \| WARNING |/
 Then put the token on the final line. Now when it says in the terminal "We have logged in as [bot name]" it means that it successfully run and work.
+
