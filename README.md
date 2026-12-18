@@ -3,7 +3,7 @@ This is my final Github project using the coding language python and some others
 First, this code is ran in Visual Studio Code version 3.11 (64-bit)
 
 --- NOTICE ---
-This bot is still just a simple passion project and not something taken seriously. As well as some of the codes and responses are in Indonesian (ID)
+This bot is still just a simple passion project and not something taken seriously. As well as some of the codes and responses are in Indonesian (ID) (conveniently there's a built-in translator specifically from ID - EN)
 
 🌱 : How does the bot work?:
 The bot has a list of commands that you can use or can find by typing "$help", which will give you a list of commands.
