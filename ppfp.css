@@ -1,0 +1,73 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    background: #eef6f1;
+    color: #1f2d24;
+    margin: 0;
+}
+
+h1 {
+    background: #2e7d32;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+p {
+    text-indent: 2%;
+    margin: 2;
+    color: rgb(0, 0, 0);
+}
+
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h2 {
+    color: #2e7d32;
+    margin-top: 0;
+}
+
+.quiz-note {
+    background: #fff8e1;
+    border-left: 5px solid #f9a825;
+    font-weight: bold;
+}
+
+.sources {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+a {
+    color: #1565c0;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+}
