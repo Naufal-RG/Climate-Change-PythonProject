@@ -6,8 +6,7 @@ import bot_logic
 import asyncio
 from quiz_logic import pick_questions, check_answer, display_answer
 from discord.ext import commands
-from deep_translator import GoogleTranslator
-from deep_translator.exceptions import TooManyRequests
+from googletrans import Translator
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -114,13 +113,10 @@ async def quiz(ctx):
 
 @bot.command()
 async def translate(ctx, text: str):
-    translator = GoogleTranslator(source="id", target="en")
-    try:
-        result = await asyncio.to_thread(translator.translate, text)
-    except TooManyRequests:
-        await ctx.send("Too many translation requests right now. Try again in a minute or more.")
-        return
-    await ctx.send(f"**English:** {result}")
+    translator = Translator()
+    translated = translator.translate(text, dest="en")
+    # result = await asyncio.to_thread(translator.translate(text, dest="en"))
+    await ctx.send(f"**English:** {translated.text}")
 
 @bot.command()
 async def websiteinfo(ctx):
@@ -145,7 +141,7 @@ $habits - Send healthy habits to use to make your everyday life better.
 $google <search> - Creates a Google search link.
 $imagecheck + image/attachment - Create a file to the Owner's computer of the image.
 $quiz - Starts a quiz about Climate Change in 3 questions.
-!translate + Indonesian text - Translates the Indonesian text into English (also sometimes the requests for deep translator is full so you cant translate for a coouple minutes).
+$translate + <different language text> - Translates the text into English.
 $websiteinfo - Gives you a link to my personal information-filled website.
 """)
 
