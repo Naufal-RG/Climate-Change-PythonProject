@@ -7,6 +7,7 @@ import asyncio
 from quiz_logic import pick_questions, check_answer, display_answer
 from discord.ext import commands
 from deep_translator import GoogleTranslator
+from deep_translator.exceptions import TooManyRequests
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -55,15 +56,6 @@ async def choose(ctx, option1, option2):
 async def google(ctx, *, search):
     url = "https://www.google.com/search?q=" + search.replace(" ", "+")
     await ctx.send(url)
-
-@bot.command()
-async def meme(ctx):
-
-    image = (os.listdir('Images'))
-    random_image = random.choice(image)
-    with open('Images/' + random_image, 'rb') as f:
-        picture = discord.File(f)
-    await ctx.send(file=picture)
 
 @bot.command()
 async def sort(ctx, *, waste: str):
@@ -121,11 +113,21 @@ async def quiz(ctx):
     await ctx.send("Quiz finished! Type `!quiz` to play again.")
 
 @bot.command()
-async def translate(ctx, *, text: str):
-    # Translation is slow, so run it in a separate thread to keep the bot responsive
+async def translate(ctx, text: str):
     translator = GoogleTranslator(source="id", target="en")
-    result = await asyncio.to_thread(translator.translate, text)
+    try:
+        result = await asyncio.to_thread(translator.translate, text)
+    except TooManyRequests:
+        await ctx.send("Too many translation requests right now. Try again in a minute or more.")
+        return
     await ctx.send(f"**English:** {result}")
+
+@bot.command()
+async def websiteinfo(ctx):
+    await ctx.send(f"""If you want to read more detailed information, click the link below to my personal website:
+    LINK HERE
+    """)
+
 
 @bot.command()
 async def help(ctx):
@@ -136,13 +138,15 @@ $hello - Greets you.
 $add <number1> <number2> - Adds two numbers.
 $repeat <times> <message> - Repeats a message.
 $heh <number> - Sends "he" several times.
-$meme - Sends a random meme.    
 $duck - Sends a random duck image.
 $sort <object> - A function to tell which objects that can be decomposed or not.
 $choose <choice1> <choice2> - Chooses one of the two choices randomly.
 $habits - Send healthy habits to use to make your everyday life better.
 $google <search> - Creates a Google search link.
 $imagecheck + image/attachment - Create a file to the Owner's computer of the image.
+$quiz - Starts a quiz about Climate Change in 3 questions.
+!translate + Indonesian text - Translates the Indonesian text into English (also sometimes the requests for deep translator is full so you cant translate for a coouple minutes).
+$websiteinfo - Gives you a link to my personal information-filled website.
 """)
 
 bot.run("BOT_TOKEN") #<-- This is the token! Do not show it to anybody!!
